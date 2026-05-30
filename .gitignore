@@ -1,0 +1,8 @@
+logs.db
+uploads/*
+!uploads/.gitkeep
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.db

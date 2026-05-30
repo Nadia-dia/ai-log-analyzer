@@ -1,0 +1,96 @@
+May 23 00:12:01 server CRON[1101]: (root) CMD (/usr/bin/certbot renew)
+May 23 00:17:01 server CRON[1102]: (root) CMD (/usr/bin/apt-get -q -y update)
+May 23 01:00:01 server CRON[1200]: (www-data) CMD (/usr/bin/php /var/www/cron.php)
+May 23 02:14:01 server sshd[2001]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 02:14:02 server sshd[2002]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 02:14:03 server sshd[2003]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 02:14:04 server sshd[2004]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 02:14:05 server sshd[2005]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 02:14:06 server sshd[2006]: Failed password for admin from 45.33.32.156 port 22 ssh2
+May 23 02:14:07 server sshd[2007]: Failed password for admin from 45.33.32.156 port 22 ssh2
+May 23 02:14:08 server sshd[2008]: Failed password for ubuntu from 45.33.32.156 port 22 ssh2
+May 23 02:14:09 server sshd[2009]: Failed password for ubuntu from 45.33.32.156 port 22 ssh2
+May 23 02:14:10 server sshd[2010]: Failed password for pi from 45.33.32.156 port 22 ssh2
+May 23 02:14:11 server sshd[2011]: Failed password for pi from 45.33.32.156 port 22 ssh2
+May 23 02:14:12 server sshd[2012]: Failed password for test from 45.33.32.156 port 22 ssh2
+May 23 02:14:13 server sshd[2013]: Failed password for guest from 45.33.32.156 port 22 ssh2
+May 23 02:14:14 server sshd[2014]: Failed password for oracle from 45.33.32.156 port 22 ssh2
+May 23 02:14:15 server sshd[2015]: Failed password for postgres from 45.33.32.156 port 22 ssh2
+May 23 02:14:16 server sshd[2016]: Failed password for mysql from 45.33.32.156 port 22 ssh2
+May 23 02:14:17 server sshd[2017]: Failed password for ftp from 45.33.32.156 port 22 ssh2
+May 23 02:15:00 server sshd[2018]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 02:15:01 server sshd[2019]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 02:15:02 server sshd[2020]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 02:15:03 server sshd[2021]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 02:15:04 server sshd[2022]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 02:15:10 server sshd[2030]: Accepted password for ubuntu from 45.33.32.156 port 22 ssh2
+May 23 02:15:15 server sudo[2031]: ubuntu : TTY=pts/0 ; PWD=/ ; USER=root ; COMMAND=/bin/bash
+May 23 02:15:16 server sudo[2032]: pam_unix(sudo:session): session opened for user root by ubuntu(uid=1000)
+May 23 02:15:45 server sudo[2033]: ubuntu : TTY=pts/0 ; PWD=/etc ; USER=root ; COMMAND=/bin/cat /etc/shadow
+May 23 02:16:10 server sshd[2040]: Failed password for root from 185.220.101.45 port 22 ssh2
+May 23 02:16:11 server sshd[2041]: Failed password for root from 185.220.101.45 port 22 ssh2
+May 23 02:16:12 server sshd[2042]: Failed password for root from 185.220.101.45 port 22 ssh2
+May 23 02:16:13 server sshd[2043]: Failed password for root from 185.220.101.45 port 22 ssh2
+May 23 02:16:14 server sshd[2044]: Failed password for admin from 185.220.101.45 port 22 ssh2
+May 23 02:16:15 server sshd[2045]: Failed password for admin from 185.220.101.45 port 22 ssh2
+May 23 02:16:16 server sshd[2046]: Failed password for user from 185.220.101.45 port 22 ssh2
+May 23 02:16:17 server sshd[2047]: Failed password for deploy from 185.220.101.45 port 22 ssh2
+May 23 02:16:18 server sshd[2048]: Failed password for git from 185.220.101.45 port 22 ssh2
+May 23 02:16:19 server sshd[2049]: Failed password for vagrant from 185.220.101.45 port 22 ssh2
+May 23 03:00:01 server CRON[3001]: (root) CMD (/usr/sbin/logrotate /etc/logrotate.conf)
+May 23 05:30:22 server sshd[3100]: Failed password for root from 198.199.122.185 port 22 ssh2
+May 23 05:30:23 server sshd[3101]: Failed password for root from 198.199.122.185 port 22 ssh2
+May 23 05:30:24 server sshd[3102]: Failed password for root from 198.199.122.185 port 22 ssh2
+May 23 05:30:25 server sshd[3103]: Failed password for root from 198.199.122.185 port 22 ssh2
+May 23 05:30:26 server sshd[3104]: Failed password for root from 198.199.122.185 port 22 ssh2
+May 23 05:30:27 server sshd[3105]: Failed password for root from 198.199.122.185 port 22 ssh2
+May 23 05:30:28 server sshd[3106]: Failed password for root from 198.199.122.185 port 22 ssh2
+May 23 05:30:29 server sshd[3107]: Failed password for root from 198.199.122.185 port 22 ssh2
+May 23 05:30:30 server sshd[3108]: Failed password for root from 198.199.122.185 port 22 ssh2
+May 23 05:30:31 server sshd[3109]: Failed password for root from 198.199.122.185 port 22 ssh2
+May 23 08:00:01 server CRON[4001]: (root) CMD (/usr/bin/backup.sh)
+May 23 08:15:33 server sshd[4100]: Accepted publickey for alice from 10.0.0.5 port 22 ssh2
+May 23 08:15:40 server sudo[4101]: alice : TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/bin/systemctl restart nginx
+May 23 08:15:41 server sudo[4102]: pam_unix(sudo:session): session opened for user root by alice(uid=1001)
+May 23 08:22:10 server sshd[4200]: Accepted publickey for deploy from 10.0.0.10 port 22 ssh2
+May 23 08:22:15 server sudo[4201]: deploy : TTY=pts/2 ; PWD=/app ; USER=root ; COMMAND=/usr/bin/git pull
+May 23 09:00:01 server CRON[5001]: (root) CMD (/usr/bin/health-check.sh)
+May 23 09:45:12 server sshd[5100]: Failed password for root from 192.168.100.200 port 22 ssh2
+May 23 09:45:13 server sshd[5101]: Failed password for root from 192.168.100.200 port 22 ssh2
+May 23 09:45:14 server sshd[5102]: Failed password for root from 192.168.100.200 port 22 ssh2
+May 23 10:00:01 server CRON[6001]: (www-data) CMD (/usr/bin/php /var/www/jobs/queue.php)
+May 23 10:05:55 server sshd[6100]: Accepted password for bob from 10.0.0.7 port 22 ssh2
+May 23 10:30:01 server CRON[6200]: (root) CMD (/usr/bin/df -h > /var/log/disk_usage.log)
+May 23 11:00:01 server CRON[7001]: (root) CMD (/usr/bin/certbot renew)
+May 23 11:12:44 server sshd[7100]: Accepted publickey for alice from 10.0.0.5 port 22 ssh2
+May 23 11:12:50 server sudo[7101]: alice : TTY=pts/3 ; PWD=/etc/nginx ; USER=root ; COMMAND=/bin/nano nginx.conf
+May 23 11:12:51 server sudo[7102]: pam_unix(sudo:session): session opened for user root by alice(uid=1001)
+May 23 12:00:01 server CRON[8001]: (root) CMD (/usr/bin/backup.sh)
+May 23 12:00:01 server CRON[8002]: (www-data) CMD (/usr/bin/php /var/www/cron.php)
+May 23 13:22:07 server sshd[8100]: Failed password for root from 104.248.11.182 port 22 ssh2
+May 23 13:22:08 server sshd[8101]: Failed password for root from 104.248.11.182 port 22 ssh2
+May 23 13:22:09 server sshd[8102]: Failed password for root from 104.248.11.182 port 22 ssh2
+May 23 14:15:00 server sshd[9000]: Accepted publickey for deploy from 10.0.0.10 port 22 ssh2
+May 23 14:15:05 server sudo[9001]: deploy : TTY=pts/4 ; PWD=/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app
+May 23 14:15:06 server sudo[9002]: pam_unix(sudo:session): session opened for user root by deploy(uid=1002)
+May 23 15:00:01 server CRON[9100]: (root) CMD (/usr/bin/health-check.sh)
+May 23 16:00:01 server CRON[9200]: (www-data) CMD (/usr/bin/php /var/www/jobs/queue.php)
+May 23 17:30:11 server sshd[9300]: Accepted password for charlie from 10.0.0.3 port 22 ssh2
+May 23 18:00:01 server CRON[9400]: (root) CMD (/usr/bin/backup.sh)
+May 23 19:44:55 server sshd[9500]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 19:44:56 server sshd[9501]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 19:44:57 server sshd[9502]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 19:44:58 server sshd[9503]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 19:44:59 server sshd[9504]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 20:00:01 server CRON[9600]: (root) CMD (/usr/bin/certbot renew)
+May 23 20:00:01 server CRON[9601]: (www-data) CMD (/usr/bin/php /var/www/cron.php)
+May 23 21:00:01 server CRON[9700]: (root) CMD (/usr/bin/backup.sh)
+May 23 22:05:33 server sshd[9800]: Accepted publickey for alice from 10.0.0.5 port 22 ssh2
+May 23 22:05:40 server sudo[9801]: alice : TTY=pts/5 ; PWD=/var/log ; USER=root ; COMMAND=/bin/tail -f auth.log
+May 23 22:05:41 server sudo[9802]: pam_unix(sudo:session): session opened for user root by alice(uid=1001)
+May 23 23:00:01 server CRON[9900]: (root) CMD (/usr/sbin/logrotate /etc/logrotate.conf)
+May 23 23:58:44 server sshd[9950]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 23:58:45 server sshd[9951]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 23:58:46 server sshd[9952]: Failed password for root from 45.33.32.156 port 22 ssh2
+May 23 23:58:47 server sshd[9953]: Failed password for admin from 45.33.32.156 port 22 ssh2
+May 23 23:58:48 server sshd[9954]: Failed password for ubuntu from 45.33.32.156 port 22 ssh2
