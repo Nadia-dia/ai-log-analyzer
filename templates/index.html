@@ -1,90 +1,126 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Security Log Analyzer</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-</head>
-<body>
-  <header>
-    <h1>AI-Analityk Logów Bezpieczeństwa</h1>
-    <p class="subtitle">Isolation Forest anomaly detection for Linux system logs</p>
-  </header>
-
-  <main>
-    <section class="upload-card">
-      <div id="drop-zone" role="button" tabindex="0" aria-label="Drop log file here or click to select">
-        <span id="drop-label">Drop log file here or click to select</span>
-        <span id="file-name" class="file-name hidden"></span>
-      </div>
-      <input type="file" id="file-input" accept=".log,.txt" aria-hidden="true">
-
-      <div class="controls">
-        <label for="contamination">
-          Expected anomaly rate: <strong id="cont-display">5%</strong>
-        </label>
-        <input type="range" id="contamination" min="1" max="20" value="5" step="1">
-        <button id="analyze-btn" disabled>Analyze</button>
-      </div>
-
-      <div id="error-msg" class="error hidden" role="alert"></div>
-    </section>
-
-    <div id="loading" class="loading hidden" aria-live="polite">
-      <div class="spinner"></div>
-      <span>Analyzing log file…</span>
-    </div>
-
-    <section id="dashboard" class="hidden">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div id="stat-total" class="stat-value">—</div>
-          <div class="stat-label">Total Events</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Security Log Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div>
+          <h1>AI-Analityk Logów Bezpieczeństwa</h1>
+          <p class="subtitle">
+            Isolation Forest anomaly detection for Linux system logs
+          </p>
         </div>
-        <div class="stat-card">
-          <div id="stat-anomalies" class="stat-value red">—</div>
-          <div class="stat-label">Anomalies Detected</div>
+        <nav class="header-nav">
+          {% if current_user.is_authenticated %}
+          <span class="header-email">{{ current_user.email }}</span>
+          <a href="/history">History</a>
+          <a href="/logout">Logout</a>
+          {% else %}
+          <a href="/login">Login</a>
+          <a href="/register">Register</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="upload-card">
+        <div
+          id="drop-zone"
+          role="button"
+          tabindex="0"
+          aria-label="Drop log file here or click to select"
+        >
+          <span id="drop-label">Drop log file here or click to select</span>
+          <span id="file-name" class="file-name hidden"></span>
         </div>
-        <div class="stat-card">
-          <div id="stat-rate" class="stat-value orange">—</div>
-          <div class="stat-label">Anomaly Rate</div>
+        <input
+          type="file"
+          id="file-input"
+          accept=".log,.txt"
+          aria-hidden="true"
+        />
+
+        <div class="controls">
+          <label for="contamination">
+            Expected anomaly rate: <strong id="cont-display">5%</strong>
+          </label>
+          <input
+            type="range"
+            id="contamination"
+            min="1"
+            max="20"
+            value="5"
+            step="1"
+          />
+          <button id="analyze-btn" disabled>Analyze</button>
         </div>
-        <div class="stat-card">
-          <div id="stat-ip" class="stat-value yellow">—</div>
-          <div class="stat-label">Top Suspect IP</div>
-        </div>
+
+        <div id="error-msg" class="error hidden" role="alert"></div>
+      </section>
+
+      <div id="loading" class="loading hidden" aria-live="polite">
+        <div class="spinner"></div>
+        <span>Analyzing log file…</span>
       </div>
 
-      <div class="chart-card">
-        <h2>Anomaly Score Timeline</h2>
-        <canvas id="timeline-chart" aria-label="Anomaly score over time"></canvas>
-      </div>
-
-      <div class="table-card">
-        <h2>Flagged Events</h2>
-        <table id="events-table">
-          <thead>
-            <tr>
-              <th>Time</th>
-              <th>Source IP</th>
-              <th>Username</th>
-              <th>Event</th>
-              <th>Score</th>
-            </tr>
-          </thead>
-          <tbody id="events-body"></tbody>
-        </table>
-        <div class="pagination">
-          <button id="prev-btn" disabled>← Previous</button>
-          <span id="page-info"></span>
-          <button id="next-btn" disabled>Next →</button>
+      <section id="dashboard" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div id="stat-total" class="stat-value">—</div>
+            <div class="stat-label">Total Events</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-anomalies" class="stat-value red">—</div>
+            <div class="stat-label">Anomalies Detected</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-rate" class="stat-value orange">—</div>
+            <div class="stat-label">Anomaly Rate</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-ip" class="stat-value yellow">—</div>
+            <div class="stat-label">Top Suspect IP</div>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
 
-  <script src="/static/app.js"></script>
-</body>
+        <div class="chart-card">
+          <h2>Anomaly Score Timeline</h2>
+          <canvas
+            id="timeline-chart"
+            aria-label="Anomaly score over time"
+          ></canvas>
+        </div>
+
+        <div class="table-card">
+          <h2>Flagged Events</h2>
+          <table id="events-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Source IP</th>
+                <th>Username</th>
+                <th>Event</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody id="events-body"></tbody>
+          </table>
+          <div class="pagination">
+            <button id="prev-btn" disabled>← Previous</button>
+            <span id="page-info"></span>
+            <button id="next-btn" disabled>Next →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
 </html>

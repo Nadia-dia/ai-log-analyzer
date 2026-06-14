@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — AI Security Log Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>AI-Analityk Logów Bezpieczeństwa</h1>
+        <p class="subtitle">Isolation Forest anomaly detection for Linux system logs</p>
+      </div>
+      <nav class="header-nav">
+        <a href="/login" class="active">Login</a>
+        <a href="/register">Register</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="upload-card auth-card">
+      <h2 class="auth-title">Log in</h2>
+      {% if error %}
+        <div class="error" role="alert">{{ error }}</div>
+      {% endif %}
+      <form method="post" class="auth-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn">Log in</button>
+      </form>
+      <p class="auth-link">Don't have an account? <a href="/register">Register</a></p>
+    </section>
+  </main>
+</body>
+</html>

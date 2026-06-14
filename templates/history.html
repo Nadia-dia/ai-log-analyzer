@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History — AI Security Log Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>AI-Analityk Logów Bezpieczeństwa</h1>
+        <p class="subtitle">Isolation Forest anomaly detection for Linux system logs</p>
+      </div>
+      <nav class="header-nav">
+        <span class="header-email">{{ current_user.email }}</span>
+        <a href="/">Analyzer</a>
+        <a href="/history" class="active">History</a>
+        <a href="/logout">Logout</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="table-card">
+      <h2>Analysis History</h2>
+      {% if sessions %}
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Analyzed At</th>
+              <th>Total Events</th>
+              <th>Anomalies</th>
+              <th>Rate</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in sessions %}
+            <tr>
+              <td>{{ s.filename }}</td>
+              <td>{{ (s.analyzed_at or '')[:19].replace('T', ' ') or '—' }} UTC</td>
+              <td>{{ s.total_events }}</td>
+              <td class="red">{{ s.anomaly_count }}</td>
+              <td class="orange">{{ s.anomaly_rate }}%</td>
+              <td><a href="/?session={{ s.id }}" class="btn" style="padding:4px 14px; font-size:0.78rem;">View</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p style="color:var(--muted); padding:16px 0;">No analyses yet. <a href="/" style="color:var(--blue);">Upload a log file</a> to get started.</p>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>
