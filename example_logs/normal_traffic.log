@@ -1,0 +1,57 @@
+Jun 13 08:01:12 webserver sshd[1201]: Accepted password for deploy from 10.0.1.5 port 52341 ssh2
+Jun 13 08:01:15 webserver sshd[1202]: pam_unix(sshd:session): session opened for user deploy by (uid=0)
+Jun 13 08:03:44 webserver sudo[1310]: deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/systemctl status nginx
+Jun 13 08:03:44 webserver sudo[1310]: pam_unix(sudo:session): session opened for user root by deploy(uid=1001)
+Jun 13 08:07:19 webserver sshd[1401]: Accepted publickey for alice from 192.168.1.10 port 49801 ssh2
+Jun 13 08:07:21 webserver sshd[1402]: pam_unix(sshd:session): session opened for user alice by (uid=0)
+Jun 13 08:09:02 webserver sshd[1450]: Accepted password for bob from 192.168.1.22 port 50102 ssh2
+Jun 13 08:11:33 webserver sshd[1510]: Disconnected from user alice 192.168.1.10 port 49801
+Jun 13 08:15:04 webserver sshd[1601]: Failed password for invalid user admin from 203.0.113.44 port 43201 ssh2
+Jun 13 08:15:07 webserver sshd[1602]: Failed password for invalid user root from 203.0.113.44 port 43205 ssh2
+Jun 13 08:20:18 webserver CRON[1700]: (root) CMD (/usr/bin/apt-get update -qq)
+Jun 13 08:21:45 webserver kernel: [12345.678901] audit: type=1400 audit(1718265705.123:88): apparmor="ALLOWED"
+Jun 13 08:22:30 webserver sshd[1801]: Accepted publickey for carol from 10.0.1.8 port 55210 ssh2
+Jun 13 08:24:11 webserver sshd[1802]: pam_unix(sshd:session): session opened for user carol by (uid=0)
+Jun 13 08:25:00 webserver sudo[1850]: carol : TTY=pts/1 ; PWD=/var/log ; USER=root ; COMMAND=/usr/bin/tail -f syslog
+Jun 13 08:30:02 webserver sshd[1901]: Accepted password for deploy from 10.0.1.5 port 52398 ssh2
+Jun 13 08:30:55 webserver nginx[2001]: 10.0.0.1 - - [13/Jun/2026:08:30:55 +0000] "GET /health HTTP/1.1" 200 12
+Jun 13 08:35:14 webserver sshd[2101]: Accepted publickey for alice from 192.168.1.10 port 50011 ssh2
+Jun 13 08:36:22 webserver sshd[2102]: pam_unix(sshd:session): session opened for user alice by (uid=0)
+Jun 13 08:38:09 webserver sudo[2200]: alice : TTY=pts/2 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/journalctl -n 50
+Jun 13 08:38:09 webserver sudo[2200]: pam_unix(sudo:session): session opened for user root by alice(uid=1002)
+Jun 13 08:40:30 webserver sshd[2301]: Accepted password for bob from 192.168.1.22 port 50200 ssh2
+Jun 13 08:44:55 webserver sshd[2401]: Disconnected from user carol 10.0.1.8 port 55210
+Jun 13 08:47:01 webserver CRON[2500]: (www-data) CMD (/usr/bin/php /var/www/html/cron.php)
+Jun 13 08:50:11 webserver sshd[2601]: Accepted publickey for deploy from 10.0.1.5 port 52450 ssh2
+Jun 13 08:51:00 webserver sudo[2700]: deploy : TTY=pts/0 ; PWD=/var/www ; USER=root ; COMMAND=/usr/bin/systemctl reload nginx
+Jun 13 08:55:33 webserver sshd[2801]: Accepted password for alice from 192.168.1.10 port 50305 ssh2
+Jun 13 09:00:01 webserver CRON[2900]: (root) CMD (/usr/sbin/logrotate /etc/logrotate.conf)
+Jun 13 09:02:14 webserver sshd[3001]: Accepted publickey for bob from 192.168.1.22 port 50401 ssh2
+Jun 13 09:05:22 webserver sshd[3101]: Accepted password for carol from 10.0.1.8 port 55310 ssh2
+Jun 13 09:07:43 webserver sudo[3200]: carol : TTY=pts/1 ; PWD=/etc ; USER=root ; COMMAND=/usr/bin/cat /etc/nginx/nginx.conf
+Jun 13 09:10:00 webserver kernel: [23456.789012] audit: type=1400 audit(1718268600.456:99): apparmor="ALLOWED"
+Jun 13 09:12:30 webserver sshd[3301]: Accepted publickey for alice from 192.168.1.10 port 50500 ssh2
+Jun 13 09:15:18 webserver sshd[3401]: Disconnected from user deploy 10.0.1.5 port 52450
+Jun 13 09:18:05 webserver sshd[3501]: Accepted password for deploy from 10.0.1.5 port 52510 ssh2
+Jun 13 09:20:44 webserver sudo[3600]: deploy : TTY=pts/0 ; PWD=/opt/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app
+Jun 13 09:20:44 webserver sudo[3600]: pam_unix(sudo:session): session opened for user root by deploy(uid=1001)
+Jun 13 09:22:11 webserver sshd[3701]: Accepted publickey for bob from 192.168.1.22 port 50600 ssh2
+Jun 13 09:25:33 webserver sshd[3801]: Accepted password for alice from 192.168.1.10 port 50701 ssh2
+Jun 13 09:28:00 webserver CRON[3900]: (root) CMD (/usr/lib/update-notifier/apt-check --human-readable)
+Jun 13 09:30:14 webserver sshd[4001]: Accepted publickey for carol from 10.0.1.8 port 55410 ssh2
+Jun 13 09:31:02 webserver sshd[4100]: Disconnected from user alice 192.168.1.10 port 50500
+Jun 13 09:33:44 webserver sudo[4200]: bob : TTY=pts/3 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/df -h
+Jun 13 09:35:19 webserver sshd[4301]: Accepted password for deploy from 10.0.1.5 port 52600 ssh2
+Jun 13 09:38:07 webserver sshd[4401]: Accepted publickey for alice from 192.168.1.10 port 50800 ssh2
+Jun 13 09:40:22 webserver sudo[4500]: alice : TTY=pts/2 ; PWD=/var/log ; USER=root ; COMMAND=/usr/bin/grep ERROR /var/log/app.log
+Jun 13 09:43:11 webserver sshd[4601]: Disconnected from user carol 10.0.1.8 port 55410
+Jun 13 09:45:00 webserver sshd[4701]: Accepted password for bob from 192.168.1.22 port 50900 ssh2
+Jun 13 09:48:30 webserver sshd[4801]: Accepted publickey for deploy from 10.0.1.5 port 52700 ssh2
+Jun 13 09:50:12 webserver sudo[4900]: deploy : TTY=pts/0 ; PWD=/var/www/html ; USER=root ; COMMAND=/usr/bin/git pull
+Jun 13 09:52:44 webserver sshd[5001]: Accepted password for carol from 10.0.1.8 port 55500 ssh2
+Jun 13 09:55:01 webserver CRON[5100]: (www-data) CMD (/usr/bin/php /var/www/html/cron.php)
+Jun 13 09:58:33 webserver sshd[5201]: Accepted publickey for alice from 192.168.1.10 port 51000 ssh2
+Jun 13 10:00:00 webserver CRON[5300]: (root) CMD (/usr/bin/apt-get update -qq)
+Jun 13 10:02:14 webserver sshd[5401]: Accepted password for bob from 192.168.1.22 port 51100 ssh2
+Jun 13 10:05:22 webserver sshd[5501]: Accepted publickey for deploy from 10.0.1.5 port 52800 ssh2
+Jun 13 10:07:43 webserver sudo[5600]: deploy : TTY=pts/0 ; PWD=/opt/app ; USER=root ; COMMAND=/usr/bin/systemctl status app

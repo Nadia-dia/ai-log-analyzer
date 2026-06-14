@@ -1,0 +1,101 @@
+Jun 13 09:00:01 prodserver CRON[4001]: (root) CMD (/usr/bin/apt-get update -qq)
+Jun 13 09:01:12 prodserver sshd[4101]: Accepted publickey for deploy from 10.10.1.20 port 58001 ssh2
+Jun 13 09:01:14 prodserver sshd[4102]: pam_unix(sshd:session): session opened for user deploy by (uid=0)
+Jun 13 09:02:44 prodserver sudo[4200]: deploy : TTY=pts/0 ; PWD=/opt/app ; USER=root ; COMMAND=/usr/bin/systemctl status app
+Jun 13 09:03:10 prodserver sshd[4301]: Accepted password for alice from 172.16.0.5 port 49001 ssh2
+Jun 13 09:03:12 prodserver sshd[4302]: pam_unix(sshd:session): session opened for user alice by (uid=0)
+Jun 13 09:04:33 prodserver sshd[4401]: Failed password for invalid user admin from 91.108.4.200 port 33001 ssh2
+Jun 13 09:04:36 prodserver sshd[4402]: Failed password for invalid user root from 91.108.4.200 port 33002 ssh2
+Jun 13 09:05:00 prodserver sudo[4500]: alice : TTY=pts/1 ; PWD=/var/log ; USER=root ; COMMAND=/usr/bin/tail -n 100 /var/log/syslog
+Jun 13 09:05:01 prodserver CRON[4501]: (www-data) CMD (/usr/bin/php /var/www/html/cron.php)
+Jun 13 09:06:14 prodserver sshd[4601]: Accepted publickey for carol from 172.16.0.8 port 49101 ssh2
+Jun 13 09:06:16 prodserver sshd[4602]: pam_unix(sshd:session): session opened for user carol by (uid=0)
+Jun 13 09:07:22 prodserver kernel: [55123.441200] audit: type=1400 audit(1718269642.123:201): apparmor="ALLOWED" operation="open"
+Jun 13 09:07:55 prodserver sshd[4701]: Accepted password for bob from 172.16.0.12 port 49201 ssh2
+Jun 13 09:08:30 prodserver sudo[4800]: carol : TTY=pts/2 ; PWD=/etc/nginx ; USER=root ; COMMAND=/usr/bin/nginx -t
+Jun 13 09:08:32 prodserver sudo[4800]: pam_unix(sudo:session): session opened for user root by carol(uid=1003)
+Jun 13 09:09:14 prodserver sshd[4901]: Failed password for invalid user admin from 91.108.4.200 port 33101 ssh2
+Jun 13 09:09:17 prodserver sshd[4902]: Failed password for invalid user root from 91.108.4.200 port 33102 ssh2
+Jun 13 09:09:20 prodserver sshd[4903]: Failed password for invalid user ubuntu from 91.108.4.200 port 33103 ssh2
+Jun 13 09:10:01 prodserver sshd[5001]: Accepted publickey for deploy from 10.10.1.20 port 58101 ssh2
+Jun 13 09:10:45 prodserver sudo[5100]: deploy : TTY=pts/0 ; PWD=/opt/app ; USER=root ; COMMAND=/usr/bin/git pull origin main
+Jun 13 09:10:45 prodserver sudo[5100]: pam_unix(sudo:session): session opened for user root by deploy(uid=1001)
+Jun 13 09:11:00 prodserver sshd[5201]: Accepted password for alice from 172.16.0.5 port 49301 ssh2
+Jun 13 09:13:22 prodserver sshd[5301]: Failed password for invalid user admin from 91.108.4.200 port 33201 ssh2
+Jun 13 09:13:25 prodserver sshd[5302]: Failed password for invalid user test from 91.108.4.200 port 33202 ssh2
+Jun 13 09:13:28 prodserver sshd[5303]: Failed password for invalid user pi from 91.108.4.200 port 33203 ssh2
+Jun 13 09:15:00 prodserver CRON[5401]: (root) CMD (/usr/sbin/logrotate /etc/logrotate.conf)
+Jun 13 09:15:11 prodserver sshd[5501]: Accepted publickey for carol from 172.16.0.8 port 49401 ssh2
+Jun 13 09:16:22 prodserver sudo[5600]: alice : TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/grep ERROR /var/log/app.log
+Jun 13 09:17:44 prodserver sshd[5701]: Accepted password for bob from 172.16.0.12 port 49501 ssh2
+Jun 13 09:18:33 prodserver sshd[5801]: Failed password for invalid user admin from 91.108.4.200 port 33301 ssh2
+Jun 13 09:18:36 prodserver sshd[5802]: Failed password for invalid user root from 91.108.4.200 port 33302 ssh2
+Jun 13 09:20:14 prodserver sudo[5901]: carol : TTY=pts/2 ; PWD=/var/www/html ; USER=root ; COMMAND=/usr/bin/systemctl reload nginx
+Jun 13 09:21:00 prodserver sshd[6001]: Accepted publickey for deploy from 10.10.1.20 port 58201 ssh2
+Jun 13 09:21:30 prodserver sudo[6100]: deploy : TTY=pts/0 ; PWD=/opt/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app
+Jun 13 09:21:30 prodserver sudo[6100]: pam_unix(sudo:session): session opened for user root by deploy(uid=1001)
+Jun 13 09:22:44 prodserver kernel: [56244.112300] audit: type=1400 audit(1718270564.456:202): apparmor="ALLOWED"
+Jun 13 09:23:11 prodserver sshd[6201]: Failed password for invalid user oracle from 91.108.4.200 port 33401 ssh2
+Jun 13 09:23:14 prodserver sshd[6202]: Failed password for invalid user postgres from 91.108.4.200 port 33402 ssh2
+Jun 13 09:25:00 prodserver sshd[6301]: Accepted publickey for alice from 172.16.0.5 port 49601 ssh2
+Jun 13 09:26:11 prodserver sshd[6401]: Accepted password for carol from 172.16.0.8 port 49701 ssh2
+Jun 13 09:28:22 prodserver sudo[6500]: bob : TTY=pts/3 ; PWD=/var/log ; USER=root ; COMMAND=/usr/bin/du -sh /var/log/*
+Jun 13 09:30:00 prodserver CRON[6601]: (www-data) CMD (/usr/bin/php /var/www/html/cron.php)
+Jun 13 09:30:14 prodserver sshd[6701]: Accepted publickey for deploy from 10.10.1.20 port 58301 ssh2
+Jun 13 09:31:22 prodserver sshd[6801]: Failed password for invalid user admin from 91.108.4.200 port 33501 ssh2
+Jun 13 09:31:25 prodserver sshd[6802]: Failed password for invalid user root from 91.108.4.200 port 33502 ssh2
+Jun 13 09:31:28 prodserver sshd[6803]: Failed password for invalid user mysql from 91.108.4.200 port 33503 ssh2
+Jun 13 09:32:00 prodserver sudo[6901]: deploy : TTY=pts/0 ; PWD=/opt/app ; USER=root ; COMMAND=/usr/bin/journalctl -u app -n 50
+Jun 13 09:33:44 prodserver sshd[7001]: Accepted password for alice from 172.16.0.5 port 49801 ssh2
+Jun 13 09:35:00 prodserver sshd[7101]: Accepted publickey for carol from 172.16.0.8 port 49901 ssh2
+Jun 13 09:36:11 prodserver sshd[7201]: Failed password for invalid user admin from 91.108.4.200 port 33601 ssh2
+Jun 13 09:36:14 prodserver sshd[7202]: Failed password for invalid user root from 91.108.4.200 port 33602 ssh2
+Jun 13 09:36:17 prodserver sshd[7203]: Failed password for invalid user vagrant from 91.108.4.200 port 33603 ssh2
+Jun 13 09:37:22 prodserver sudo[7301]: carol : TTY=pts/2 ; PWD=/etc/ssl ; USER=root ; COMMAND=/usr/bin/openssl x509 -in /etc/ssl/certs/prod.crt -noout -dates
+Jun 13 09:39:00 prodserver sshd[7401]: Accepted password for bob from 172.16.0.12 port 50001 ssh2
+Jun 13 09:39:01 prodserver sshd[7402]: pam_unix(sshd:session): session opened for user bob by (uid=0)
+Jun 13 09:40:00 prodserver sshd[7501]: Accepted publickey for deploy from 10.10.1.20 port 58401 ssh2
+Jun 13 09:40:44 prodserver sudo[7600]: deploy : TTY=pts/0 ; PWD=/opt/app ; USER=root ; COMMAND=/usr/bin/systemctl status app
+Jun 13 09:41:33 prodserver sshd[7701]: Failed password for invalid user admin from 91.108.4.200 port 33701 ssh2
+Jun 13 09:41:36 prodserver sshd[7702]: Failed password for root from 91.108.4.200 port 33702 ssh2
+Jun 13 09:41:39 prodserver sshd[7703]: Failed password for invalid user root from 91.108.4.200 port 33703 ssh2
+Jun 13 09:42:11 prodserver sshd[7801]: Accepted password for alice from 172.16.0.5 port 50101 ssh2
+Jun 13 09:43:00 prodserver sudo[7901]: alice : TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/id
+Jun 13 09:43:00 prodserver sudo[7901]: pam_unix(sudo:session): session opened for user root by alice(uid=1002)
+Jun 13 09:44:22 prodserver sshd[8001]: Failed password for invalid user admin from 91.108.4.200 port 33801 ssh2
+Jun 13 09:44:25 prodserver sshd[8002]: Failed password for invalid user root from 91.108.4.200 port 33802 ssh2
+Jun 13 09:45:00 prodserver CRON[8101]: (root) CMD (/usr/bin/apt-get update -qq)
+Jun 13 09:45:14 prodserver sshd[8201]: Accepted publickey for carol from 172.16.0.8 port 50201 ssh2
+Jun 13 09:46:33 prodserver sshd[8301]: Accepted password for bob from 172.16.0.12 port 50301 ssh2
+Jun 13 09:47:00 prodserver sudo[8401]: bob : TTY=pts/3 ; PWD=/etc ; USER=root ; COMMAND=/usr/bin/cat /etc/passwd
+Jun 13 09:48:11 prodserver sshd[8501]: Failed password for invalid user admin from 91.108.4.200 port 33901 ssh2
+Jun 13 09:48:14 prodserver sshd[8502]: Failed password for invalid user root from 91.108.4.200 port 33902 ssh2
+Jun 13 09:48:17 prodserver sshd[8503]: Failed password for invalid user ubuntu from 91.108.4.200 port 33903 ssh2
+Jun 13 09:48:20 prodserver sshd[8504]: Failed password for invalid user test from 91.108.4.200 port 33904 ssh2
+Jun 13 09:49:00 prodserver sshd[8601]: Accepted publickey for deploy from 10.10.1.20 port 58501 ssh2
+Jun 13 09:49:30 prodserver sudo[8700]: deploy : TTY=pts/0 ; PWD=/opt/app ; USER=root ; COMMAND=/usr/bin/git log --oneline -5
+Jun 13 09:50:44 prodserver sshd[8801]: Accepted password for alice from 172.16.0.5 port 50401 ssh2
+Jun 13 09:51:22 prodserver sshd[8901]: Failed password for invalid user admin from 91.108.4.200 port 34001 ssh2
+Jun 13 09:51:25 prodserver sshd[8902]: Failed password for invalid user root from 91.108.4.200 port 34002 ssh2
+Jun 13 09:52:00 prodserver kernel: [57360.223400] audit: type=1400 audit(1718271120.789:203): apparmor="ALLOWED"
+Jun 13 09:53:11 prodserver sudo[9001]: alice : TTY=pts/1 ; PWD=/var/www ; USER=root ; COMMAND=/usr/bin/ls -la /var/www/html
+Jun 13 09:55:00 prodserver CRON[9101]: (www-data) CMD (/usr/bin/php /var/www/html/cron.php)
+Jun 13 09:55:22 prodserver sshd[9201]: Accepted publickey for carol from 172.16.0.8 port 50501 ssh2
+Jun 13 09:56:00 prodserver sshd[9301]: Failed password for invalid user admin from 91.108.4.200 port 34101 ssh2
+Jun 13 09:56:03 prodserver sshd[9302]: Failed password for invalid user root from 91.108.4.200 port 34102 ssh2
+Jun 13 09:57:14 prodserver sshd[9401]: Accepted password for bob from 172.16.0.12 port 50601 ssh2
+Jun 13 09:58:33 prodserver sudo[9501]: carol : TTY=pts/2 ; PWD=/etc/nginx/sites-enabled ; USER=root ; COMMAND=/usr/bin/cat default
+Jun 13 09:59:00 prodserver sudo[9601]: bob : TTY=pts/3 ; PWD=/root ; USER=root ; COMMAND=/usr/bin/ls -la /root
+Jun 13 09:59:00 prodserver sudo[9601]: pam_unix(sudo:session): session opened for user root by bob(uid=1004)
+Jun 13 10:00:01 prodserver CRON[9701]: (root) CMD (/usr/sbin/logrotate /etc/logrotate.conf)
+Jun 13 10:00:22 prodserver sshd[9801]: Failed password for invalid user admin from 91.108.4.200 port 34201 ssh2
+Jun 13 10:00:25 prodserver sshd[9802]: Failed password for invalid user root from 91.108.4.200 port 34202 ssh2
+Jun 13 10:00:28 prodserver sshd[9803]: Failed password for invalid user pi from 91.108.4.200 port 34203 ssh2
+Jun 13 10:01:00 prodserver sshd[9901]: Accepted publickey for deploy from 10.10.1.20 port 58601 ssh2
+Jun 13 10:01:44 prodserver sudo[10001]: deploy : TTY=pts/0 ; PWD=/opt/app ; USER=root ; COMMAND=/usr/bin/systemctl restart app
+Jun 13 10:01:44 prodserver sudo[10001]: pam_unix(sudo:session): session opened for user root by deploy(uid=1001)
+Jun 13 10:02:33 prodserver sshd[10101]: Accepted password for alice from 172.16.0.5 port 50701 ssh2
+Jun 13 10:04:00 prodserver sshd[10201]: Failed password for invalid user admin from 91.108.4.200 port 34301 ssh2
+Jun 13 10:04:03 prodserver sshd[10202]: Failed password for invalid user root from 91.108.4.200 port 34302 ssh2
+Jun 13 10:05:00 prodserver CRON[10301]: (www-data) CMD (/usr/bin/php /var/www/html/cron.php)
+Jun 13 10:05:11 prodserver sshd[10401]: Accepted publickey for carol from 172.16.0.8 port 50801 ssh2

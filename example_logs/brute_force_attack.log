@@ -1,0 +1,108 @@
+Jun 13 02:00:04 server01 sshd[8801]: Failed password for invalid user admin from 185.220.101.47 port 41001 ssh2
+Jun 13 02:00:07 server01 sshd[8802]: Failed password for invalid user root from 185.220.101.47 port 41002 ssh2
+Jun 13 02:00:10 server01 sshd[8803]: Failed password for invalid user ubuntu from 185.220.101.47 port 41003 ssh2
+Jun 13 02:00:13 server01 sshd[8804]: Failed password for invalid user pi from 185.220.101.47 port 41004 ssh2
+Jun 13 02:00:16 server01 sshd[8805]: Failed password for invalid user test from 185.220.101.47 port 41005 ssh2
+Jun 13 02:00:19 server01 sshd[8806]: Failed password for invalid user guest from 185.220.101.47 port 41006 ssh2
+Jun 13 02:00:22 server01 sshd[8807]: Failed password for invalid user oracle from 185.220.101.47 port 41007 ssh2
+Jun 13 02:00:25 server01 sshd[8808]: Failed password for invalid user user from 185.220.101.47 port 41008 ssh2
+Jun 13 02:00:28 server01 sshd[8809]: Failed password for invalid user deploy from 185.220.101.47 port 41009 ssh2
+Jun 13 02:00:31 server01 sshd[8810]: Failed password for invalid user postgres from 185.220.101.47 port 41010 ssh2
+Jun 13 02:00:34 server01 sshd[8811]: Failed password for invalid user mysql from 185.220.101.47 port 41011 ssh2
+Jun 13 02:00:37 server01 sshd[8812]: Failed password for invalid user ftp from 185.220.101.47 port 41012 ssh2
+Jun 13 02:01:04 server01 sshd[8901]: Accepted password for alice from 10.0.1.3 port 60001 ssh2
+Jun 13 02:01:06 server01 sshd[8902]: pam_unix(sshd:session): session opened for user alice by (uid=0)
+Jun 13 02:01:52 server01 sshd[8951]: Failed password for invalid user admin from 185.220.101.47 port 41101 ssh2
+Jun 13 02:01:55 server01 sshd[8952]: Failed password for invalid user administrator from 185.220.101.47 port 41102 ssh2
+Jun 13 02:01:58 server01 sshd[8953]: Failed password for invalid user webmaster from 185.220.101.47 port 41103 ssh2
+Jun 13 02:02:01 server01 sshd[8954]: Failed password for invalid user support from 185.220.101.47 port 41104 ssh2
+Jun 13 02:02:04 server01 sshd[8955]: Failed password for invalid user info from 185.220.101.47 port 41105 ssh2
+Jun 13 02:02:07 server01 sshd[8956]: Failed password for invalid user jenkins from 185.220.101.47 port 41106 ssh2
+Jun 13 02:02:10 server01 sshd[8957]: Failed password for invalid user git from 185.220.101.47 port 41107 ssh2
+Jun 13 02:02:13 server01 sshd[8958]: Failed password for invalid user www-data from 185.220.101.47 port 41108 ssh2
+Jun 13 02:02:16 server01 sshd[8959]: Failed password for invalid user backup from 185.220.101.47 port 41109 ssh2
+Jun 13 02:02:19 server01 sshd[8960]: Failed password for invalid user nagios from 185.220.101.47 port 41110 ssh2
+Jun 13 02:03:01 server01 sshd[9001]: Failed password for invalid user admin from 185.220.101.47 port 41201 ssh2
+Jun 13 02:03:04 server01 sshd[9002]: Failed password for invalid user root from 185.220.101.47 port 41202 ssh2
+Jun 13 02:03:07 server01 sshd[9003]: Failed password for root from 185.220.101.47 port 41203 ssh2
+Jun 13 02:03:10 server01 sshd[9004]: Failed password for root from 185.220.101.47 port 41204 ssh2
+Jun 13 02:03:13 server01 sshd[9005]: Failed password for root from 185.220.101.47 port 41205 ssh2
+Jun 13 02:03:16 server01 sshd[9006]: Failed password for invalid user sysadmin from 185.220.101.47 port 41206 ssh2
+Jun 13 02:03:19 server01 sshd[9007]: Failed password for invalid user devops from 185.220.101.47 port 41207 ssh2
+Jun 13 02:03:22 server01 sshd[9008]: Failed password for invalid user ansible from 185.220.101.47 port 41208 ssh2
+Jun 13 02:03:25 server01 sshd[9009]: Failed password for invalid user ec2-user from 185.220.101.47 port 41209 ssh2
+Jun 13 02:03:28 server01 sshd[9010]: Failed password for invalid user centos from 185.220.101.47 port 41210 ssh2
+Jun 13 02:04:00 server01 sshd[9101]: Failed password for invalid user admin from 185.220.101.47 port 41301 ssh2
+Jun 13 02:04:03 server01 sshd[9102]: Failed password for invalid user root from 185.220.101.47 port 41302 ssh2
+Jun 13 02:04:06 server01 sshd[9103]: Failed password for invalid user hadoop from 185.220.101.47 port 41303 ssh2
+Jun 13 02:04:09 server01 sshd[9104]: Failed password for invalid user kafka from 185.220.101.47 port 41304 ssh2
+Jun 13 02:04:12 server01 sshd[9105]: Failed password for invalid user zookeeper from 185.220.101.47 port 41305 ssh2
+Jun 13 02:04:15 server01 sshd[9106]: Failed password for invalid user elasticsearch from 185.220.101.47 port 41306 ssh2
+Jun 13 02:04:18 server01 sshd[9107]: Failed password for invalid user redis from 185.220.101.47 port 41307 ssh2
+Jun 13 02:04:21 server01 sshd[9108]: Failed password for invalid user mongodb from 185.220.101.47 port 41308 ssh2
+Jun 13 02:04:30 server01 sshd[9151]: Accepted password for alice from 10.0.1.3 port 60101 ssh2
+Jun 13 02:05:01 server01 sshd[9201]: Failed password for invalid user admin from 185.220.101.47 port 41401 ssh2
+Jun 13 02:05:04 server01 sshd[9202]: Failed password for invalid user root from 185.220.101.47 port 41402 ssh2
+Jun 13 02:05:07 server01 sshd[9203]: Failed password for invalid user ftpuser from 185.220.101.47 port 41403 ssh2
+Jun 13 02:05:10 server01 sshd[9204]: Failed password for invalid user testuser from 185.220.101.47 port 41404 ssh2
+Jun 13 02:05:13 server01 sshd[9205]: Failed password for invalid user service from 185.220.101.47 port 41405 ssh2
+Jun 13 02:05:16 server01 sshd[9206]: Failed password for invalid user operator from 185.220.101.47 port 41406 ssh2
+Jun 13 02:05:19 server01 sshd[9207]: Failed password for invalid user sa from 185.220.101.47 port 41407 ssh2
+Jun 13 02:05:22 server01 sshd[9208]: Failed password for invalid user mail from 185.220.101.47 port 41408 ssh2
+Jun 13 02:06:01 server01 sshd[9301]: Failed password for invalid user admin from 185.220.101.47 port 41501 ssh2
+Jun 13 02:06:04 server01 sshd[9302]: Failed password for invalid user admin from 185.220.101.47 port 41502 ssh2
+Jun 13 02:06:07 server01 sshd[9303]: Failed password for invalid user root from 185.220.101.47 port 41503 ssh2
+Jun 13 02:06:10 server01 sshd[9304]: Failed password for root from 185.220.101.47 port 41504 ssh2
+Jun 13 02:06:13 server01 sshd[9305]: Failed password for invalid user admin from 198.51.100.77 port 55001 ssh2
+Jun 13 02:06:16 server01 sshd[9306]: Failed password for invalid user root from 198.51.100.77 port 55002 ssh2
+Jun 13 02:06:19 server01 sshd[9307]: Failed password for invalid user ubuntu from 198.51.100.77 port 55003 ssh2
+Jun 13 02:06:22 server01 sshd[9308]: Failed password for invalid user pi from 198.51.100.77 port 55004 ssh2
+Jun 13 02:07:00 server01 sshd[9401]: Failed password for invalid user admin from 185.220.101.47 port 41601 ssh2
+Jun 13 02:07:03 server01 sshd[9402]: Failed password for invalid user root from 185.220.101.47 port 41602 ssh2
+Jun 13 02:07:06 server01 sshd[9403]: Failed password for invalid user admin from 185.220.101.47 port 41603 ssh2
+Jun 13 02:07:09 server01 sshd[9404]: Failed password for invalid user root from 185.220.101.47 port 41604 ssh2
+Jun 13 02:07:12 server01 sshd[9405]: Failed password for invalid user admin from 198.51.100.77 port 55101 ssh2
+Jun 13 02:07:15 server01 sshd[9406]: Failed password for invalid user root from 198.51.100.77 port 55102 ssh2
+Jun 13 02:07:18 server01 sshd[9407]: Failed password for invalid user test from 198.51.100.77 port 55103 ssh2
+Jun 13 02:07:21 server01 sshd[9408]: Failed password for invalid user guest from 198.51.100.77 port 55104 ssh2
+Jun 13 02:08:01 server01 sshd[9501]: Failed password for invalid user admin from 185.220.101.47 port 41701 ssh2
+Jun 13 02:08:04 server01 sshd[9502]: Failed password for invalid user root from 185.220.101.47 port 41702 ssh2
+Jun 13 02:08:30 server01 sshd[9551]: Accepted password for bob from 10.0.1.9 port 60200 ssh2
+Jun 13 02:08:32 server01 sshd[9552]: pam_unix(sshd:session): session opened for user bob by (uid=0)
+Jun 13 02:09:01 server01 sshd[9601]: Failed password for invalid user admin from 185.220.101.47 port 41801 ssh2
+Jun 13 02:09:04 server01 sshd[9602]: Failed password for invalid user root from 185.220.101.47 port 41802 ssh2
+Jun 13 02:09:07 server01 sshd[9603]: Failed password for invalid user admin from 185.220.101.47 port 41803 ssh2
+Jun 13 02:09:10 server01 sshd[9604]: Failed password for invalid user root from 185.220.101.47 port 41804 ssh2
+Jun 13 02:09:13 server01 sshd[9605]: Failed password for invalid user ubuntu from 185.220.101.47 port 41805 ssh2
+Jun 13 02:09:16 server01 sshd[9606]: Failed password for invalid user admin from 198.51.100.77 port 55201 ssh2
+Jun 13 02:09:19 server01 sshd[9607]: Failed password for invalid user root from 198.51.100.77 port 55202 ssh2
+Jun 13 02:09:22 server01 sshd[9608]: Failed password for invalid user oracle from 198.51.100.77 port 55203 ssh2
+Jun 13 02:10:01 server01 sshd[9701]: Failed password for invalid user admin from 185.220.101.47 port 41901 ssh2
+Jun 13 02:10:04 server01 sshd[9702]: Failed password for root from 185.220.101.47 port 41902 ssh2
+Jun 13 02:10:07 server01 sshd[9703]: Failed password for invalid user root from 185.220.101.47 port 41903 ssh2
+Jun 13 02:10:45 server01 sudo[9800]: bob : TTY=pts/0 ; PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/last -n 20
+Jun 13 02:11:01 server01 sshd[9801]: Failed password for invalid user admin from 185.220.101.47 port 42001 ssh2
+Jun 13 02:11:04 server01 sshd[9802]: Failed password for invalid user root from 185.220.101.47 port 42002 ssh2
+Jun 13 02:11:07 server01 sshd[9803]: Failed password for invalid user admin from 185.220.101.47 port 42003 ssh2
+Jun 13 02:11:10 server01 sshd[9804]: Failed password for invalid user pi from 185.220.101.47 port 42004 ssh2
+Jun 13 02:11:13 server01 sshd[9805]: Failed password for invalid user admin from 198.51.100.77 port 55301 ssh2
+Jun 13 02:11:16 server01 sshd[9806]: Failed password for invalid user root from 198.51.100.77 port 55302 ssh2
+Jun 13 02:12:00 server01 sshd[9901]: Failed password for invalid user admin from 185.220.101.47 port 42101 ssh2
+Jun 13 02:12:03 server01 sshd[9902]: Failed password for root from 185.220.101.47 port 42102 ssh2
+Jun 13 02:12:06 server01 sshd[9903]: Failed password for invalid user root from 185.220.101.47 port 42103 ssh2
+Jun 13 02:12:09 server01 sshd[9904]: Failed password for invalid user admin from 185.220.101.47 port 42104 ssh2
+Jun 13 02:12:12 server01 sshd[9905]: Failed password for invalid user test from 185.220.101.47 port 42105 ssh2
+Jun 13 02:12:20 server01 sudo[9950]: bob : TTY=pts/0 ; PWD=/var/log ; USER=root ; COMMAND=/usr/bin/grep "Failed password" /var/log/auth.log
+Jun 13 02:13:00 server01 sshd[10001]: Failed password for invalid user admin from 185.220.101.47 port 42201 ssh2
+Jun 13 02:13:03 server01 sshd[10002]: Failed password for root from 185.220.101.47 port 42202 ssh2
+Jun 13 02:13:06 server01 sshd[10003]: Failed password for invalid user root from 185.220.101.47 port 42203 ssh2
+Jun 13 02:13:09 server01 sshd[10004]: Failed password for invalid user admin from 198.51.100.77 port 55401 ssh2
+Jun 13 02:13:12 server01 sshd[10005]: Failed password for invalid user root from 198.51.100.77 port 55402 ssh2
+Jun 13 02:14:01 server01 sshd[10101]: Failed password for invalid user admin from 185.220.101.47 port 42301 ssh2
+Jun 13 02:14:04 server01 sshd[10102]: Failed password for root from 185.220.101.47 port 42302 ssh2
+Jun 13 02:14:07 server01 sshd[10103]: Failed password for invalid user nobody from 185.220.101.47 port 42303 ssh2
+Jun 13 02:14:10 server01 sshd[10104]: Failed password for invalid user bin from 185.220.101.47 port 42304 ssh2
+Jun 13 02:14:13 server01 sshd[10105]: Failed password for invalid user daemon from 185.220.101.47 port 42305 ssh2
+Jun 13 02:15:00 server01 sshd[10201]: Disconnected from user alice 10.0.1.3 port 60001
+Jun 13 02:15:01 server01 sshd[10202]: Failed password for invalid user admin from 185.220.101.47 port 42401 ssh2
+Jun 13 02:15:04 server01 sshd[10203]: Failed password for root from 185.220.101.47 port 42402 ssh2
