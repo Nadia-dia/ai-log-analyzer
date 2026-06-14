@@ -1,5 +1,5 @@
 import os
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template,  redirect, url_for, current_app
 from flask_login import (
     LoginManager,
     UserMixin,
@@ -136,6 +136,12 @@ def create_app(db_path=None):
     @app.route("/results/<int:session_id>")
     def results(session_id):
         return jsonify({"timeline": database.get_timeline(session_id)})
+
+    @app.route("/history")
+    @login_required
+    def history():
+        sessions = database.get_user_sessions(current_user.id)
+        return render_template("history.html", sessions=sessions)
 
     return app
 
