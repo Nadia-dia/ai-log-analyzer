@@ -10,7 +10,8 @@ CREATE TABLE IF NOT EXISTS sessions (
     filename TEXT,
     analyzed_at DATETIME,
     total_events INTEGER,
-    anomaly_count INTEGER
+    anomaly_count INTEGER,
+    user_id INTEGER REFERENCES users(id)
 );
 CREATE TABLE IF NOT EXISTS events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -33,13 +34,65 @@ def _path(db_path):
 def init_db(db_path=None) -> None:
     with sqlite3.connect(_path(db_path)) as conn:
         conn.executescript(_SCHEMA)
+        # Migrate existing sessions table if user_id column is missing
+        cols = [row[1] for row in conn.execute("PRAGMA table_info(sessions)")]
+        if "user_id" not in cols:
+            conn.execute("ALTER TABLE sessions ADD COLUMN user_id INTEGER REFERENCES users(id)")
+
+def create_user(email: str, password_hash: str, db_path=None) -> int | None:
+    try:
+        with sqlite3.connect(_path(db_path)) as conn:
+            cur = conn.execute(
+                "INSERT INTO users (email, password_hash, created_at) VALUES (?, ?, ?)",
+                (email, password_hash, datetime.now(timezone.utc).isoformat()),
+            )
+            return cur.lastrowid
+    except sqlite3.IntegrityError:
+        return None
+
+def get_user_by_id(user_id: int, db_path=None) -> dict | None:
+    with sqlite3.connect(_path(db_path)) as conn:
+        row = conn.execute(
+            "SELECT id, email, password_hash FROM users WHERE id = ?", (user_id,)
+        ).fetchone()
+    if not row:
+        return None
+    return {"id": row[0], "email": row[1], "password_hash": row[2]}
 
 
-def save_session(filename: str, total_events: int, anomaly_count: int, db_path=None) -> int:
+def get_user_by_email(email: str, db_path=None) -> dict | None:
+    with sqlite3.connect(_path(db_path)) as conn:
+        row = conn.execute(
+            "SELECT id, email, password_hash FROM users WHERE email = ?", (email,)
+        ).fetchone()
+    if not row:
+        return None
+    return {"id": row[0], "email": row[1], "password_hash": row[2]}
+
+def get_user_sessions(user_id: int, db_path=None) -> list:
+    with sqlite3.connect(_path(db_path)) as conn:
+        rows = conn.execute(
+            "SELECT id, filename, analyzed_at, total_events, anomaly_count FROM sessions "
+            "WHERE user_id = ? ORDER BY analyzed_at DESC",
+            (user_id,),
+        ).fetchall()
+    return [
+        {
+            "id": r[0],
+            "filename": r[1],
+            "analyzed_at": r[2],
+            "total_events": r[3],
+            "anomaly_count": r[4],
+            "anomaly_rate": round(r[4] / max(r[3], 1) * 100, 2),
+        }
+        for r in rows
+    ]
+
+def save_session(filename: str, total_events: int, anomaly_count: int, db_path=None, user_id=None) -> int:
     with sqlite3.connect(_path(db_path)) as conn:
         cur = conn.execute(
-            "INSERT INTO sessions (filename, analyzed_at, total_events, anomaly_count) VALUES (?, ?, ?, ?)",
-            (filename, datetime.now(timezone.utc).isoformat(), total_events, anomaly_count),
+            "INSERT INTO sessions (filename, analyzed_at, total_events, anomaly_count, user_id) VALUES (?, ?, ?, ?, ?)",
+            (filename, datetime.now(timezone.utc).isoformat(), total_events, anomaly_count, user_id),
         )
         return cur.lastrowid
 
@@ -70,12 +123,12 @@ def save_events(session_id: int, result_df: pd.DataFrame, db_path=None) -> None:
 def get_stats(session_id: int, db_path=None) -> dict:
     with sqlite3.connect(_path(db_path)) as conn:
         row = conn.execute(
-            "SELECT filename, analyzed_at, total_events, anomaly_count FROM sessions WHERE id = ?",
+            "SELECT filename, analyzed_at, total_events, anomaly_count, user_id FROM sessions WHERE id = ?",
             (session_id,),
         ).fetchone()
         if not row:
             return {}
-        filename, analyzed_at, total_events, anomaly_count = row
+        filename, analyzed_at, total_events, anomaly_count, owner_user_id = row
         top_ip_row = conn.execute(
             "SELECT source_ip FROM events WHERE session_id = ? AND is_anomaly = 1 "
             "GROUP BY source_ip ORDER BY COUNT(*) DESC LIMIT 1",
@@ -88,6 +141,7 @@ def get_stats(session_id: int, db_path=None) -> dict:
         "anomaly_count": anomaly_count,
         "anomaly_rate": round(anomaly_count / max(total_events, 1) * 100, 2),
         "top_suspect_ip": top_ip_row[0] if top_ip_row else None,
+        "user_id": owner_user_id,
     }
 
 

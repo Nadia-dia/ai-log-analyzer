@@ -1,7 +1,10 @@
 import pytest
 import pandas as pd
 from datetime import datetime
-from database import init_db, save_session, save_events, get_stats, get_events, get_timeline
+from database import (
+    init_db, save_session, save_events, get_stats, get_events, get_timeline,
+    create_user, get_user_by_id, get_user_by_email, get_user_sessions,
+)
 
 
 @pytest.fixture
@@ -105,3 +108,65 @@ def test_top_suspect_ip_in_stats(db):
     save_events(sid, make_result_df(3), db_path=db)
     stats = get_stats(sid, db_path=db)
     assert stats["top_suspect_ip"] is not None
+
+
+def test_create_user_returns_positive_int(db):
+    uid = create_user("alice@example.com", "hashed_pw", db_path=db)
+    assert isinstance(uid, int)
+    assert uid >= 1
+
+
+def test_get_user_by_email_returns_dict(db):
+    create_user("bob@example.com", "hashed_pw", db_path=db)
+    user = get_user_by_email("bob@example.com", db_path=db)
+    assert user is not None
+    assert user["email"] == "bob@example.com"
+    assert "id" in user
+    assert "password_hash" in user
+
+
+def test_get_user_by_email_unknown_returns_none(db):
+    assert get_user_by_email("nobody@example.com", db_path=db) is None
+
+
+def test_get_user_by_id_returns_dict(db):
+    uid = create_user("carol@example.com", "hashed_pw", db_path=db)
+    user = get_user_by_id(uid, db_path=db)
+    assert user is not None
+    assert user["email"] == "carol@example.com"
+
+
+def test_get_user_by_id_unknown_returns_none(db):
+    assert get_user_by_id(9999, db_path=db) is None
+
+
+def test_save_session_with_user_id(db):
+    uid = create_user("dave@example.com", "hashed_pw", db_path=db)
+    sid = save_session("auth.log", 100, 5, db_path=db, user_id=uid)
+    assert sid >= 1
+
+
+def test_get_user_sessions_returns_list(db):
+    uid = create_user("eve@example.com", "hashed_pw", db_path=db)
+    save_session("a.log", 50, 3, db_path=db, user_id=uid)
+    save_session("b.log", 80, 7, db_path=db, user_id=uid)
+    sessions = get_user_sessions(uid, db_path=db)
+    assert len(sessions) == 2
+    assert sessions[0]["filename"] in ("a.log", "b.log")
+    assert "anomaly_rate" in sessions[0]
+    assert "id" in sessions[0]
+
+
+def test_get_user_sessions_excludes_other_users(db):
+    uid1 = create_user("user1@example.com", "pw", db_path=db)
+    uid2 = create_user("user2@example.com", "pw", db_path=db)
+    save_session("user1.log", 10, 1, db_path=db, user_id=uid1)
+    save_session("user2.log", 20, 2, db_path=db, user_id=uid2)
+    assert len(get_user_sessions(uid1, db_path=db)) == 1
+    assert len(get_user_sessions(uid2, db_path=db)) == 1
+
+
+def test_create_user_duplicate_email_returns_none(db):
+    create_user("dup@example.com", "pw", db_path=db)
+    result = create_user("dup@example.com", "pw", db_path=db)
+    assert result is None

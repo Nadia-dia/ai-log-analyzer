@@ -99,3 +99,88 @@ def test_results_after_upload(client):
 def test_contamination_param_accepted(client):
     r = _upload(client, contamination="0.10")
     assert r.status_code == 200
+
+
+def test_register_page_returns_html(client):
+    r = client.get("/register")
+    assert r.status_code == 200
+    assert b"Register" in r.data
+
+
+def test_register_creates_user_and_redirects(client):
+    r = client.post(
+        "/register",
+        data={"email": "user@test.com", "password": "pass123"},
+        follow_redirects=True,
+    )
+    assert r.status_code == 200
+    assert b"<!DOCTYPE html>" in r.data
+
+
+def test_register_duplicate_email_returns_error(client):
+    data = {"email": "dup@test.com", "password": "pass123"}
+    client.post("/register", data=data)
+    r = client.post("/register", data=data)
+    assert r.status_code == 200
+    assert b"already registered" in r.data
+
+
+def test_login_page_returns_html(client):
+    r = client.get("/login")
+    assert r.status_code == 200
+    assert b"Log in" in r.data
+
+
+def test_login_success_redirects_to_index(client):
+    client.post("/register", data={"email": "u@test.com", "password": "pw"})
+    r = client.post(
+        "/login",
+        data={"email": "u@test.com", "password": "pw"},
+        follow_redirects=True,
+    )
+    assert r.status_code == 200
+
+
+def test_login_wrong_password_shows_error(client):
+    client.post("/register", data={"email": "u2@test.com", "password": "correct"})
+    r = client.post("/login", data={"email": "u2@test.com", "password": "wrong"})
+    assert r.status_code == 200
+    assert b"Invalid" in r.data
+
+
+def test_logout_redirects(client):
+    client.post("/register", data={"email": "u3@test.com", "password": "pw"})
+    client.post("/login", data={"email": "u3@test.com", "password": "pw"})
+    r = client.get("/logout", follow_redirects=True)
+    assert r.status_code == 200
+
+
+def _register_and_login(client, email="hist@test.com", password="pw123"):
+    client.post("/register", data={"email": email, "password": password})
+    client.post("/login", data={"email": email, "password": password})
+
+
+def test_history_redirects_when_not_logged_in(client):
+    r = client.get("/history")
+    assert r.status_code == 302
+    assert "/login" in r.headers["Location"]
+
+
+def test_history_returns_200_when_logged_in(client):
+    _register_and_login(client)
+    r = client.get("/history")
+    assert r.status_code == 200
+    assert b"History" in r.data
+
+
+def test_history_shows_user_sessions(client):
+    _register_and_login(client)
+    _upload(client)
+    r = client.get("/history")
+    assert r.status_code == 200
+    assert b"auth.log" in r.data
+
+
+def _login_and_upload(client):
+    _register_and_login(client, email="pdf@test.com", password="pw123")
+    return _upload(client).get_json()["session_id"]

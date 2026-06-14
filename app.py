@@ -1,11 +1,25 @@
 import os
 from flask import Flask, request, jsonify, render_template
+from flask_login import (
+    LoginManager,
+    UserMixin,
+    login_user,
+    logout_user,
+    login_required,
+    current_user,
+)
+from werkzeug.security import generate_password_hash, check_password_hash
 import database
 from parser import parse_log_file
 from features import build_feature_matrix
 from model import run_isolation_forest
 
 MAX_FILE_BYTES = 50 * 1024 * 1024
+
+class User(UserMixin):
+    def __init__(self, id, email):
+        self.id = id
+        self.email = email
 
 
 def create_app(db_path=None):
@@ -15,10 +29,57 @@ def create_app(db_path=None):
 
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = MAX_FILE_BYTES
+    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-key-change-in-production")
+    app.config["DB_PATH"] = db_path
+
+    login_manager = LoginManager()
+    login_manager.login_view = "login"
+    login_manager.init_app(app)
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        data = database.get_user_by_id(int(user_id), db_path=current_app.config.get("DB_PATH"))
+        if data:
+            return User(data["id"], data["email"])
+        return None
 
     @app.route("/")
     def index():
         return render_template("index.html")
+
+    @app.route("/register", methods=["GET", "POST"])
+    def register():
+        if request.method == "POST":
+            email = request.form.get("email", "").strip()
+            password = request.form.get("password", "")
+            if not email or not password:
+                return render_template("register.html", error="Email and password are required.")
+            if database.get_user_by_email(email):
+                return render_template("register.html", error="Email already registered.")
+            hashed = generate_password_hash(password)
+            user_id = database.create_user(email, hashed)
+            if user_id is None:
+                return render_template("register.html", error="Email already registered.")
+            login_user(User(user_id, email))
+            return redirect(url_for("index"))
+        return render_template("register.html")
+
+    @app.route("/login", methods=["GET", "POST"])
+    def login():
+        if request.method == "POST":
+            email = request.form.get("email", "").strip()
+            password = request.form.get("password", "")
+            data = database.get_user_by_email(email)
+            if not data or not check_password_hash(data["password_hash"], password):
+                return render_template("login.html", error="Invalid email or password.")
+            login_user(User(data["id"], data["email"]))
+            return redirect(url_for("index"))
+        return render_template("login.html")
+
+    @app.route("/logout")
+    def logout():
+        logout_user()
+        return redirect(url_for("index"))
 
     @app.route("/upload", methods=["POST"])
     def upload():
@@ -51,7 +112,8 @@ def create_app(db_path=None):
 
         result_df = run_isolation_forest(feature_df, contamination=contamination)
         anomaly_count = int(result_df["is_anomaly"].sum())
-        session_id = database.save_session(f.filename, len(events), anomaly_count)
+        user_id = current_user.id if current_user.is_authenticated else None
+        session_id = database.save_session(f.filename, len(events), anomaly_count, user_id)
         database.save_events(session_id, result_df)
         return jsonify({"session_id": session_id})
 
