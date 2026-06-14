@@ -3,4 +3,5 @@ Flask-Login==0.6.3
 scikit-learn==1.8.0
 pandas==3.0.3
 numpy==2.4.6
+fpdf2==2.8.3
 pytest==9.0.3

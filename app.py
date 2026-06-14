@@ -13,8 +13,10 @@ import database
 from parser import parse_log_file
 from features import build_feature_matrix
 from model import run_isolation_forest
+from pdf_report import build_pdf_report
 
 MAX_FILE_BYTES = 50 * 1024 * 1024
+
 
 class User(UserMixin):
     def __init__(self, id, email):
@@ -113,7 +115,7 @@ def create_app(db_path=None):
         result_df = run_isolation_forest(feature_df, contamination=contamination)
         anomaly_count = int(result_df["is_anomaly"].sum())
         user_id = current_user.id if current_user.is_authenticated else None
-        session_id = database.save_session(f.filename, len(events), anomaly_count, user_id)
+        session_id = database.save_session(f.filename, len(events), anomaly_count, user_id=user_id)
         database.save_events(session_id, result_df)
         return jsonify({"session_id": session_id})
 
@@ -143,9 +145,28 @@ def create_app(db_path=None):
         sessions = database.get_user_sessions(current_user.id)
         return render_template("history.html", sessions=sessions)
 
+    @app.route("/export/<int:session_id>")
+    @login_required
+    def export_pdf(session_id):
+        from flask import Response
+        stats_data = database.get_stats(session_id)
+        if not stats_data:
+            return jsonify({"error": "Session not found"}), 404
+        owner_id = stats_data.get("user_id")
+        if owner_id is not None and owner_id != current_user.id:
+            return jsonify({"error": "Forbidden"}), 403
+        top_events = database.get_events(session_id, page=1, per_page=20)["events"]
+        pdf_bytes = build_pdf_report(stats_data, top_events)
+        return Response(
+            pdf_bytes,
+            mimetype="application/pdf",
+            headers={
+                "Content-Disposition": f"attachment; filename=report_{session_id}.pdf"
+            },
+        )
+
     return app
 
 
 if __name__ == "__main__":
-    import os as _os
-    create_app().run(debug=_os.getenv("FLASK_DEBUG", "0") == "1")
+    create_app().run(debug=os.getenv("FLASK_DEBUG", "0") == "1")

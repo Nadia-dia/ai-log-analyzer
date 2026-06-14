@@ -22,6 +22,7 @@
   const prevBtn = document.getElementById("prev-btn");
   const nextBtn = document.getElementById("next-btn");
   const pageInfo = document.getElementById("page-info");
+  const pdfBtn = document.getElementById("pdf-btn");
 
   // — Auto-load session from URL param —
   const urlSession = new URLSearchParams(window.location.search).get("session");
@@ -84,6 +85,7 @@
     if (!file) return;
 
     hideError();
+    pdfBtn.classList.add("hidden");
     showLoading(true);
     analyzeBtn.disabled = true;
 
@@ -135,6 +137,8 @@
       data.anomaly_count.toLocaleString();
     document.getElementById("stat-rate").textContent = data.anomaly_rate + "%";
     document.getElementById("stat-ip").textContent = data.top_suspect_ip || "—";
+    pdfBtn.href = "/export/" + currentSessionId;
+    pdfBtn.classList.remove("hidden");
   }
 
   // — Timeline chart —

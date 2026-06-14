@@ -56,6 +56,7 @@ def create_user(email: str, password_hash: str, db_path=None) -> int | None:
     except sqlite3.IntegrityError:
         return None
 
+
 def get_user_by_id(user_id: int, db_path=None) -> dict | None:
     with sqlite3.connect(_path(db_path)) as conn:
         row = conn.execute(
@@ -75,6 +76,7 @@ def get_user_by_email(email: str, db_path=None) -> dict | None:
         return None
     return {"id": row[0], "email": row[1], "password_hash": row[2]}
 
+
 def get_user_sessions(user_id: int, db_path=None) -> list:
     with sqlite3.connect(_path(db_path)) as conn:
         rows = conn.execute(
@@ -93,6 +95,7 @@ def get_user_sessions(user_id: int, db_path=None) -> list:
         }
         for r in rows
     ]
+
 
 def save_session(filename: str, total_events: int, anomaly_count: int, db_path=None, user_id=None) -> int:
     with sqlite3.connect(_path(db_path)) as conn:

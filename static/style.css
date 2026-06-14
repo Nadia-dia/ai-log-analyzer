@@ -376,3 +376,10 @@ header {
 .auth-link a {
   color: var(--blue);
 }
+
+/* PDF button row */
+.pdf-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}

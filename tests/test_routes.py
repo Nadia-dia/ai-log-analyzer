@@ -184,3 +184,35 @@ def test_history_shows_user_sessions(client):
 def _login_and_upload(client):
     _register_and_login(client, email="pdf@test.com", password="pw123")
     return _upload(client).get_json()["session_id"]
+
+
+def test_export_pdf_returns_pdf_content_type(client):
+    sid = _login_and_upload(client)
+    r = client.get(f"/export/{sid}")
+    assert r.status_code == 200
+    assert r.content_type == "application/pdf"
+
+
+def test_export_pdf_has_content(client):
+    sid = _login_and_upload(client)
+    r = client.get(f"/export/{sid}")
+    assert len(r.data) > 1000
+
+
+def test_export_pdf_unknown_session_returns_404(client):
+    _register_and_login(client, email="pdf2@test.com", password="pw123")
+    r = client.get("/export/9999")
+    assert r.status_code == 404
+
+
+def test_export_pdf_forbidden_for_other_user(client):
+    # Upload as user1
+    _register_and_login(client, email="owner@test.com", password="pw123")
+    sid = _upload(client).get_json()["session_id"]
+    client.get("/logout")
+
+    # Try to export as user2
+    client.post("/register", data={"email": "other@test.com", "password": "pw123"})
+    client.post("/login", data={"email": "other@test.com", "password": "pw123"})
+    r = client.get(f"/export/{sid}")
+    assert r.status_code == 403
